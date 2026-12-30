@@ -65,7 +65,9 @@ HEIC 静帧（`--format heic`）仅 macOS 可用，其它系统用默认的 JPEG
 ### 6. 传给 iPhone
 
 - **macOS**：AirDrop `.pvt` 包，或双击导入「照片」。
-- **Windows**：把同名 `jpg` + `mov` 一起上传到 iCloud 照片。
+- **Windows**：把同名的 `jpg` + `mov` 打包成 zip 传到 iPhone（iCloud Drive、邮件或网盘都行），在「文件」App 里解压，**同时选中**这两个文件 → 长按 → 共享 → 存储图像，相册会按相同的资产 ID 配对成实况照片。
+
+  不要分别存储两个文件，也不要用 iTunes / Apple Devices 有线同步（会重写元数据）。
 
 ---
 
