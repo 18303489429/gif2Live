@@ -19,11 +19,15 @@ candidates=()
 candidates+=("$SKILL_DIR/../..")
 
 PROJECT=""
+GIF2LIVE_BIN=""
 for candidate in "${candidates[@]}"; do
-    if [ -x "$candidate/.venv/bin/gif2live" ]; then
-        PROJECT="$(cd "$candidate" && pwd)"
-        break
-    fi
+    for exe in "$candidate/.venv/bin/gif2live" "$candidate/.venv/Scripts/gif2live.exe" "$candidate/.venv/Scripts/gif2live"; do
+        if [ -x "$exe" ]; then
+            PROJECT="$(cd "$candidate" && pwd)"
+            GIF2LIVE_BIN="$exe"
+            break 2
+        fi
+    done
 done
 
 if [ -z "$PROJECT" ]; then
@@ -34,9 +38,10 @@ Fix it with one of:
   export GIF2LIVE_HOME=/path/to/gif2live
   scripts/install_skill.sh          # run from the project, writes .gif2live_home
 
-The project needs its environment:  uv venv && uv pip install -e ".[gif]"
+The project needs its environment:
+  python3 -m venv .venv && .venv/bin/pip install -e ".[gif]"
 EOF
     exit 1
 fi
 
-exec "$PROJECT/.venv/bin/gif2live" "$@"
+exec "$GIF2LIVE_BIN" "$@"
